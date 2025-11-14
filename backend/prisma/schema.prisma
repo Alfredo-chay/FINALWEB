@@ -1,0 +1,55 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Ubicacion {
+  INTERIOR
+  TERRAZA
+}
+
+model Mesa {
+  id        Int        @id @default(autoincrement())
+  numero    Int        @unique
+  capacidad Int
+  ubicacion Ubicacion
+  reservas  Reserva[]
+  creadoEn  DateTime   @default(now()) @map("creado_en")
+
+  @@map("mesas")
+}
+
+model Reserva {
+  id               Int      @id @default(autoincrement())
+  nombreCliente    String   @map("nombre_cliente")
+  fechaHora        DateTime @map("fecha_hora")
+  cantidadPersonas Int      @map("cantidad_personas")
+  preferencia      Ubicacion
+  mesaId           Int?     @map("mesa_id")
+  mesa             Mesa?    @relation(fields: [mesaId], references: [id])
+  activa           Boolean  @default(true)
+  creadoEn         DateTime @default(now()) @map("creado_en")
+
+  @@map("reservas")
+}
+
+model HistorialSugerencia {
+  id               Int       @id @default(autoincrement())
+  preferencia      Ubicacion
+  mesaSugerida     Int       @map("mesa_sugerida")
+  fechaHora        DateTime  @map("fecha_hora")
+  cantidadPersonas Int       @map("cantidad_personas")
+  creadoEn         DateTime  @default(now()) @map("creado_en")
+
+  @@map("historial_sugerencias")
+}

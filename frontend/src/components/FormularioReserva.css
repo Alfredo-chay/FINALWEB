@@ -1,0 +1,117 @@
+.formulario-reserva {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.formulario-reserva h2 {
+  margin-top: 0;
+  color: #333;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #555;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #4CAF50;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.btn-sugerencia,
+.btn-crear {
+  flex: 1;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-sugerencia {
+  background-color: #2196F3;
+  color: white;
+}
+
+.btn-sugerencia:hover:not(:disabled) {
+  background-color: #1976D2;
+}
+
+.btn-crear {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.btn-crear:hover:not(:disabled) {
+  background-color: #45a049;
+}
+
+.btn-sugerencia:disabled,
+.btn-crear:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #ffebee;
+  color: #c62828;
+  border-radius: 4px;
+  border-left: 4px solid #c62828;
+}
+
+.sugerencia-resultado {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #e8f5e9;
+  border-radius: 4px;
+  border-left: 4px solid #4CAF50;
+}
+
+.sugerencia-resultado h3 {
+  margin-top: 0;
+  color: #2e7d32;
+}
+
+.sugerencia-resultado p {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.regla-critica {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  background-color: #fff3e0;
+  color: #e65100;
+  border-radius: 4px;
+  font-weight: 600;
+}
